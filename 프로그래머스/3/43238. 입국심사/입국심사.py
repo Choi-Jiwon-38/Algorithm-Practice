@@ -1,20 +1,18 @@
 def solution(n, times):
-    answer = []
-    
     s = 1
-    e = n * min(times)
-
-
+    e = min(times) * n
+    
     while s <= e:
         m = (s + e) // 2
+        count = 0
         
-        
-        count = sum(m // time for time in times)
-        
-        if count >= n:
-            answer.append(m)
-            e = m - 1
-        elif count < n:
-            s = m + 1
+        for time in times:
+            count += m // time
     
-    return min(answer)
+        if count >= n:
+            e = m - 1
+        else:
+            s = m + 1
+        
+    
+    return s
