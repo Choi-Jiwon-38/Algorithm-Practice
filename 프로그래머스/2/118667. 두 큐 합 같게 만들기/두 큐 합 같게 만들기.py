@@ -10,7 +10,7 @@ def solution(queue1, queue2):
     
     count = 0
     
-    while count < len(queue1) + len(queue2) + 3:
+    while count < (len(queue1) + len(queue2)) * 2:
         if s1 == s2:
             answer = count
             break
