@@ -1,26 +1,19 @@
-
+from collections import deque
 
 def solution(number, k):
-    answer = ''
-    rest = k
     stack = []
-
-    for num in list(number):
-        if rest == 0:
-            stack.append(num)
-            continue
-        
-        if stack and stack[-1] < num:
-            while rest and stack and stack[-1] < num:
+    
+    for i in range(len(number)):
+        if not stack:
+            stack.append(number[i])
+        else:            
+            while k and stack and stack[-1] < number[i]:
                 stack.pop()
-                rest -= 1
-                
-            stack.append(num)
-        else:
-            stack.append(num)
-    
-    
-    if rest:
-        stack = stack[:-rest]
+                k -= 1
 
-    return ''.join(stack)
+            stack.append(number[i])
+    
+    
+    answer = ''.join(stack)
+    
+    return answer if not k else answer[:-k]
