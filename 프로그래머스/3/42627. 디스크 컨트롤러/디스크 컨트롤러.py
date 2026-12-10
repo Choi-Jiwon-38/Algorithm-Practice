@@ -2,33 +2,39 @@ import heapq
 from collections import deque
 
 def solution(jobs):
-    jobs.sort()
-    jobs = deque(jobs)
-    answers = []
     n = len(jobs)
-    hq = []
+    answer = []
+    # 작업을 요청 시간 순으로 정렬
+    jobs.sort(key=lambda x: x[0])
+    jobs = deque(jobs)
+    
+    task_q = []
     
     time = 0
     idx = 0
     
-    while len(answers) < n:
-        # time 기준으로 힙에 넣을 수 있는 항목 넣기
+    while len(answer) < n:
+        # 현재 시간 기준으로 대기 큐를 업데이트
         while jobs and time >= jobs[0][0]:
-            job = jobs.popleft()
-            heapq.heappush(hq, (job[1], job[0], idx))
+            s, l = jobs.popleft()
+            heapq.heappush(task_q, [l, s, idx])
             idx += 1
-        
-        # 지금 힙에서 뺄 수 있는 거 빼기
-        if hq:
-            ut, rt, _ = heapq.heappop(hq)
-        
-            time += ut
-            rtt = time - rt
             
-            answers.append(rtt)
+        # 만약에 대기 큐에 작업이 있다면
+        while task_q:
+            l, s, idx = heapq.heappop(task_q)
+            
+            time += l
+            answer.append(time - s)
+            
+            while jobs and time >= jobs[0][0]:
+                s, l = jobs.popleft()
+                heapq.heappush(task_q, [l, s, idx])
+                idx += 1
         
-        
-        if not hq and jobs and time < jobs[0][0]:
+        # 시간 건너기가 필요한 경우
+        if jobs and time < jobs[0][0]:
             time = jobs[0][0]
+            
 
-    return sum(answers) // len(answers)
+    return sum(answer) // len(answer)
