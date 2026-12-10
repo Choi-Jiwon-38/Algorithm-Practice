@@ -1,30 +1,28 @@
 def solution(name):
     answer = 0
-    n = len(name)        
-    dists = []
-        
-    for i in range(n):
-        answer += min(ord('Z') - ord(name[i]) + 1, ord(name[i]) - ord('A'))
-        if name[i] != 'A':
-            dists.append(i)
+    n = len(name)
     
-    move = n - 1
+    for c in name:
+        answer += min(ord(c) - ord('A'), ord('Z') - ord(c) + 1)
+    
+    # 모두 순차적으로 접근하는 것이 가장 길다
+    dist = n - 1
     
     for i in range(n):
-        next_i = i + 1
-        
-        while next_i < n and name[next_i] == 'A':
-            next_i += 1
+        j = i + 1
+
+        while j < n and name[j] == 'A':
+            j += 1
             
-        
-        # 1. 현 위치까찌 왔다가 뒤로가기
-        move1 = i * 2 + (n - next_i)
-        
-        # 2. 뒤로 갔다가 현재 위치로 오기
-        move2 = 2 * (n - next_i) + i
-        
-        move = min(move, move1, move2)
-    
-    answer += move
+            # 1. i까지 갔다가 j로 돌아감
+            dist1 = (n - j) + i * 2 
+            
+            # 2. j까지 갔다가 i로 돌아감
+            dist2 = (n - j) * 2 + i
+            
+            dist = min(dist, dist1, dist2)
+            
+    answer += dist
+            
     
     return answer
