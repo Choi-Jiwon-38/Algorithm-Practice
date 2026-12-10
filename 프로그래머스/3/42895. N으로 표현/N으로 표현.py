@@ -1,35 +1,30 @@
 def solution(N, number):
-    num_dict = dict()
-    arr = [[] for _ in range(9)]
-
     if N == number:
         return 1
     
-    arr[1].append(N)
-    num_dict[N] = True
+    num_dict = dict()
     
+    for i in range(1, 9):
+        num_dict[i] = set()
+        num_dict[i].add(int(str(N) * i))
+
+        
     for i in range(2, 9):
-        arr[i].append(int(str(N) * i))
-        num_dict[arr[i][0]] = True
-        
-        if arr[i][0] == number:
-            return i
-        
         for j in range(1, i):
-            left = arr[j]
-            right = arr[i - j]
             
-            for k in range(len(left)):
-                for l in range(len(right)):
-                    if right[l] == 0:
-                        continue
+            for num1 in num_dict[j]:
+                for num2 in num_dict[i - j]:
+                    num_dict[i].add(num1 + num2)
                     
-                    for next_num in [left[k] + right[l], left[k] - right[l], left[k] * right[l], left[k] // right[l]]:
-                        if next_num > 0 and next_num not in num_dict:
-                            num_dict[next_num] = True
-                            arr[i].append(next_num)
-                            
-                            if next_num == number:
-                                return i
-            
+                    if num1 - num2 > 0:
+                        num_dict[i].add(num1 - num2)
+                    
+                    if num1 > 0 and num2 > 0:
+                        num_dict[i].add(num1 * num2)
+                        if num1 // num2 > 0:
+                            num_dict[i].add(num1 // num2)
+
+        if number in num_dict[i]:
+            return i 
+
     return -1
