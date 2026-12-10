@@ -21,19 +21,14 @@ def solution(jobs):
             idx += 1
             
         # 만약에 대기 큐에 작업이 있다면
-        while task_q:
+        if task_q:
             l, s, idx = heapq.heappop(task_q)
             
             time += l
             answer.append(time - s)
-            
-            while jobs and time >= jobs[0][0]:
-                s, l = jobs.popleft()
-                heapq.heappush(task_q, [l, s, idx])
-                idx += 1
         
         # 시간 건너기가 필요한 경우
-        if jobs and time < jobs[0][0]:
+        if not task_q and jobs and time < jobs[0][0]:
             time = jobs[0][0]
             
 
